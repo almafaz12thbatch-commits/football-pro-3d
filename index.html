@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Football Pro — Realistic Edition</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-shell">
+    <div id="viewport"></div>
+
+    <header class="top-hud">
+      <div class="brand"><span class="brand-mark">FP</span><span>FOOTBALL <b>PRO</b></span></div>
+      <div class="match-score">
+        <div class="team-score"><span class="team-dot home"></span><span id="home-name">REAL MADRID</span></div>
+        <strong><span id="home-score">0</span><i>:</i><span id="away-score">0</span></strong>
+        <div class="team-score"><span id="away-name">MANCHESTER CITY</span><span class="team-dot away"></span></div>
+      </div>
+      <div class="match-clock"><span class="live-dot"></span><span id="clock">00:00</span></div>
+    </header>
+
+    <div class="left-info">
+      <div class="info-label">MATCH DAY</div>
+      <div class="info-value">EXHIBITION</div>
+      <div class="info-line"></div>
+      <div class="info-label">STADIUM</div>
+      <div class="info-value">PRO ARENA</div>
+    </div>
+
+    <div class="bottom-hud">
+      <div class="player-card">
+        <div class="player-avatar" id="player-avatar">10</div>
+        <div><small>CONTROLLED PLAYER</small><strong id="player-name">STRIKER 10</strong><span id="player-role">CF · REAL MADRID</span></div>
+      </div>
+      <div class="controls-hint">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+        <span><kbd>SHIFT</kbd> SPRINT</span>
+        <span><kbd>SPACE</kbd> SHOOT</span>
+        <span><kbd>E</kbd> PASS</span>
+        <span><kbd>Q</kbd> SWITCH</span>
+      </div>
+      <button id="pause-btn" class="glass-button">Ⅱ PAUSE</button>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="start-panel">
+        <div class="eyebrow">THE NEXT GENERATION OF FOOTBALL</div>
+        <h1>FOOTBALL <span>PRO</span></h1>
+        <p>REALISTIC EDITION · 3D MATCH EXPERIENCE</p>
+        <div class="team-picker">
+          <label for="home-team">YOUR TEAM</label>
+          <select id="home-team">
+            <option value="Real Madrid">Real Madrid</option>
+            <option value="Barcelona">Barcelona</option>
+            <option value="Liverpool">Liverpool</option>
+            <option value="Bayern Munich">Bayern Munich</option>
+          </select>
+          <label for="away-team">OPPONENT</label>
+          <select id="away-team">
+            <option value="Manchester City">Manchester City</option>
+            <option value="Arsenal">Arsenal</option>
+            <option value="Paris Saint-Germain">Paris Saint-Germain</option>
+            <option value="Inter Milan">Inter Milan</option>
+          </select>
+        </div>
+        <button id="kickoff-btn" class="primary-button">KICK OFF <span>→</span></button>
+        <div class="start-foot">WASD TO MOVE · SPACE TO SHOOT · E TO PASS</div>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="pause-panel">
+        <div class="eyebrow">MATCH PAUSED</div>
+        <h2>TAKE A BREATHER</h2>
+        <button id="resume-btn" class="primary-button">RESUME MATCH</button>
+        <button id="restart-btn" class="secondary-button">RESTART MATCH</button>
+      </div>
+    </div>
+
+    <div id="goal-banner" class="goal-banner hidden">GOOOOOAL!</div>
+    <div id="loading" class="loading"><div class="loader"></div><span>PREPARING THE PITCH…</span></div>
+    <div id="error-message" class="error-message hidden"></div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
